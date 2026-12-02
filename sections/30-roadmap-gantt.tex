@@ -1,0 +1,46 @@
+\chapter{Technical roadmap and project Gantt chart}
+
+\section{Technical roadmap}
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{llX}
+    \toprule
+    \textbf{Version} & \textbf{When} & \textbf{Scope} \\
+    \midrule
+    MVP & spring 2027 & Summer build end to end: setup, plain-language rules, preview, disambiguation, solve, explained conflicts, manual edits, exports \\
+    V1 & 2027--28 & Teacher wishes, mid-year changes, Pronote/ENT export \\
+    V2 & 2028+ & Daily changes, option groups, networks of schools \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Product versions \todo{staffing and cost per phase, consistent with the cash-flow plan}}
+\end{table}
+
+\section{Gantt chart of the team}
+
+Required: real tasks up to submission, forecast for the remaining period, the person responsible for each task, including slides and rehearsals.
+
+\begin{center}
+\begin{ganttchart}[
+    hgrid, vgrid={*6{draw=none},dotted},
+    x unit=0.065cm, y unit chart=0.55cm,
+    time slot format=isodate,
+    title height=1,
+    bar/.append style={fill=kreyno!70},
+    milestone/.append style={fill=red},
+    bar label font=\footnotesize,
+  ]{2026-11-18}{2027-02-03}
+  \gantttitlecalendar{month=name} \\
+  \ganttbar{Idea and team \todo{who}}{2026-11-18}{2026-12-02} \\
+  \ganttmilestone{Idea review}{2026-12-02} \\
+  \ganttbar{Market research \todo{who}}{2026-12-02}{2026-12-16} \\
+  \ganttbar{Legal and ecosystem \todo{who}}{2026-12-02}{2026-12-16} \\
+  \ganttmilestone{BP status}{2026-12-16} \\
+  \ganttbar{Financial model \todo{who}}{2026-12-16}{2027-01-20} \\
+  \ganttbar{Marketing plan \todo{who}}{2027-01-06}{2027-01-20} \\
+  \ganttbar{Final writing \todo{who}}{2027-01-13}{2027-01-31} \\
+  \ganttmilestone{Final BP}{2027-01-31} \\
+  \ganttbar{Slides and rehearsals \todo{who}}{2027-01-25}{2027-02-03} \\
+  \ganttmilestone{Defense}{2027-02-03}
+\end{ganttchart}
+\end{center}

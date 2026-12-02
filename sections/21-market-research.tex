@@ -1,0 +1,75 @@
+\chapter{Market research}\label{ch:market}
+
+\section{The market in France (summary note, 1 page)}
+
+\paragraph{Our market.} Timetabling software for secondary schools and training organisations in France, sold as annual subscriptions or licences.
+
+\paragraph{Size.} France has about 7,200 collèges and 4,170 lycées\fsrc{april2020}. At €1,500--4,000 per school and per year, secondary schools alone represent roughly €17--45M of yearly spend, before vocational training centres (CFA), private and international schools, conservatories, primary schools and other countries. \todo{Add the number of CFA (DARES / France Compétences), private schools under contract (ministry \enquote{Repères et références statistiques}), and French schools abroad (AEFE).}
+
+\paragraph{Trends.} \todo{Growth of apprenticeship since the 2018 law, adoption of generative AI by teachers, digital strategy of the ministry (numérique éducatif), consolidation of school software vendors.}
+
+\paragraph{Direct competitors.} EDT (Index Education), aSc TimeTables, Untis, FET (open source), Lantiv and similar (see Section~\ref{sec:competition}).
+
+\paragraph{Barriers to entry.} Lock-in of EDT with Pronote, public procurement, seasonal buying window, trust and data protection.
+
+\section{Demand analysis}
+
+\subsection{Buyers and users}
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{lXX}
+    \toprule
+    \textbf{Persona} & \textbf{Goal} & \textbf{Pain today} \\
+    \midrule
+    Timetable builder (deputy head, director of studies, CFA coordinator) & A valid timetable by late August, with few complaints & Weeks of summer work; rules scattered across emails; unexplained conflicts \\
+    Teacher & Constraints and wishes respected and known in advance & Wishes on paper forms; no idea why a wish was refused \\
+    Head of school & Fair rules, defensible trade-offs & Arbitrates conflicts without seeing the options \\
+    Network administrator (private network, CFA group) & Shared rules across sites & Each site rebuilds everything alone \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Personas (from our product requirements)}
+\end{table}
+
+\subsection{Motivations and buying behaviour}
+\todo{Consumer behaviour study (course chapter 3): decision process in a school (who initiates, who decides, who pays), buying calendar January--April, budget lines, sensitivity to price vs.\ time saved. Back with interview results (target: 15--20 timetable builders).}
+
+\subsection{Number of potential buyers and its evolution}
+\todo{Table: segment, number of establishments, trend over 5 years, source.}
+
+\section{Supply and competition analysis}\label{sec:competition}
+
+\begin{table}[h]
+  \centering\small
+  \begin{tabularx}{\linewidth}{lXXX}
+    \toprule
+    \textbf{Alternative} & \textbf{Strength} & \textbf{How rules are entered} & \textbf{Gap we exploit} \\
+    \midrule
+    EDT (Index Education) & French collèges and lycées; tied to Pronote & Specialised screens; constraint analyser & Expert-only; no plain language; diagnostics, not explanations \\
+    aSc TimeTables & Claims 200,000 schools; full suite; one-time licence; free trial & Forms, plus an \enquote{Integrated AI} panel that changes data on request & No preview of a change, no question when ambiguous, no record of the sentence \\
+    Untis / WebUntis & Germany and Europe & Constraint forms & Same expert barrier; weak French ecosystem \\
+    FET & Free, open source & Many technical dialogs & Very technical; no support \\
+    Chatbots (ChatGPT, Claude\ldots) & Free, already used & Prompts & No valid grid guaranteed; no persistent model \\
+    Spreadsheets & Familiar, free & In someone's head & Weeks of work, errors in September \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Competitive landscape. Sources: \citet{edt2025}, \citet{asc2026}}
+\end{table}
+
+\todo{For each main competitor: pricing schedule, distribution network, communication, financial results over the last 3 years (Index Education: Pappers / societe.com).}
+
+\section{Environment analysis (PESTEL)}\label{sec:pestel}
+\todo{PESTEL table of the market; influence of local public decision makers (rectorats, regions for lycées, departments for collèges); professional bodies (EdTech France, Afinef); key success factors; our strategy.}
+
+\section{Legal environment}\label{sec:legal-env}
+\todo{GDPR and CNIL guidance for education; EU AI Act (Annex III, education: admission, evaluation, monitoring — timetabling not listed, argue it); Data Act; public procurement; accessibility (RGAA); anticipated changes; local labour market; role of public authorities.}
+
+\section{Technology analysis}
+
+\begin{itemize}
+  \item \textbf{Dominant technology:} local-search or constraint-based generators behind form-based interfaces.
+  \item \textbf{Our stack:} OR-Tools CP-SAT (free), an LLM used only to classify and fill templates, Python/FastAPI backend, React frontend, PostgreSQL, EU hosting.
+  \item \textbf{Sources of innovation:} LLM inside the constraint-programming loop\fsrc{regin2024gencp}\textsuperscript{,}\fsrc{bonlarron2025}; free-form text-to-model translation is brittle when problems are reworded\fsrc{pellegrino2025}, which is why we classify into a fixed bank.
+  \item \textbf{Ease of imitation and protection:} the LLM and the solver are available to anyone; the moat is the constraint bank, the labelled phrasing dataset, the verification experience and integrations.
+  \item \textbf{Time to market, prototyping and tests:} \todo{prototype status, evaluation set, pilot plan.}
+\end{itemize}

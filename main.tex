@@ -1,0 +1,91 @@
+% Kreyno — Business Plan (M2 Info, StartUp Creation, Université Côte d'Azur)
+% Build: make  (or Overleaf with pdfLaTeX + BibTeX)
+\documentclass[11pt,a4paper]{report}
+
+% --- Encoding, language -------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french,english]{babel} % body in English; \foreignlanguage{french}{...} for French quotes
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% --- Layout (course guideline: 1.5 spacing, justified, page numbers, auto TOC)
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{\thechapter}{1em}{}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% --- Tables, figures, colours --------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes}
+\usepackage{pgfgantt}
+\usepackage{enumitem}
+\setlist{itemsep=0.2em,topsep=0.4em}
+\usepackage{tcolorbox}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4}
+
+\definecolor{kreyno}{HTML}{2E5AAC}
+\definecolor{kreynolight}{HTML}{E8EEF9}
+
+% --- Bibliography: APA-like (natbib + apalike). Sources go in footnotes too. --
+\usepackage[round,authoryear]{natbib}
+\bibliographystyle{apalike}
+% \fsrc{key}{page/detail}: source in a footnote, as the guideline requires
+\newcommand{\fsrc}[2][]{\footnote{\citet{#2}#1.}}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% --- Drafting helpers (remove before submission) ----------------------------
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO:} #1\textbf{]}}}
+\newcommand{\tocheck}[1]{\textcolor{orange}{#1\textsuperscript{\,[to check]}}}
+
+% --- Project metadata ------------------------------------------------------------
+\newcommand{\company}{Kreyno}
+\newcommand{\teamid}{Team~X} % \todo: our team number — required in every file name
+
+\begin{document}
+
+\input{sections/00-cover}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01-executive-summary}
+
+\part{Creating the company}
+\input{sections/11-idea-to-project}
+\input{sections/12-startup-design}
+\input{sections/13-ecosystem}
+
+\part{Designing the product}
+\input{sections/21-market-research}
+\input{sections/22-marketing-mix}
+\input{sections/23-financials}
+
+\input{sections/30-roadmap-gantt}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliography{refs}
+
+\appendix
+\input{sections/90-appendices}
+
+\end{document}

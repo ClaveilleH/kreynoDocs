@@ -1,0 +1,13 @@
+% Required: executive summary and context, in English, half a page.
+\chapter*{Executive summary}
+\addcontentsline{toc}{chapter}{Executive summary}
+
+Every school year, a deputy head or a small team spends weeks of the summer building the school timetable: placing every class, teacher, room and group into the week while respecting dozens of rules. Solvers for this problem exist, but they sit behind expert interfaces, so in most schools the process depends on one trained person, or is still done by hand in spreadsheets.
+
+\textbf{\company} lets timetable builders state their rules in plain French or English (\enquote{I can't teach on Wednesday afternoons}, \enquote{never two hours of maths in a row for the 6e}). A large language model classifies each sentence into a bank of typed timetabling constraints, the system shows its effect on a sample week, and the builder approves it before it is used. An open-source constraint solver (Google OR-Tools CP-SAT) then builds a timetable that is valid against every approved rule; when none exists, \company{} names the few rules in conflict in one sentence. The approach follows research from the I3S laboratory of Université Côte d'Azur on putting an LLM inside the constraint-programming loop\fsrc{regin2024gencp}.
+
+\textbf{Market.} France has about 7,200 collèges and 4,170 lycées\fsrc{april2020}, mostly equipped with Index Education's EDT, plus thousands of vocational training centres (CFA), private and international schools without dedicated software. We enter through the latter, where decisions are faster and no lock-in to Pronote exists, then address public secondary schools once Pronote-compatible exports and references are in place.
+
+\textbf{Business model.} Annual SaaS subscription per school (€1,500 to €2,500 excl.\ VAT depending on size), plus paid onboarding of the first timetable. \todo{Headline figures from the Excel model: year-3 revenue, break-even, funding need.}
+
+\textbf{Team and status.} \todo{Team in one sentence.} A working prototype is deployed (web app, solver, rule pipeline). The company will be a SAS registered in the Alpes-Maritimes \tocheck{(Sophia Antipolis)}, aiming at 5--10 pilot schools for the 2027--28 timetable season.

@@ -1,0 +1,61 @@
+\chapter{From idea to project (phase 1)}
+
+\section{The idea}
+
+Building a school timetable is a hard combinatorial problem owned by educators, not operations researchers. Each year a deputy head (\foreignlanguage{french}{proviseur adjoint, principal adjoint}), a director of studies or a training coordinator must place every lesson in the week while respecting teacher availabilities, maximum hours per day, double periods, specialised rooms (labs, gyms), option blocks taught at the same time across classes, half-groups, week A/B rotations and travel between sites.
+
+Two situations exist today:
+\begin{itemize}
+  \item \textbf{By hand or in spreadsheets}, common in schools without timetabling software (many private and international schools, vocational training centres, conservatories). It takes weeks, mistakes surface in September, and every mid-year change ripples through the grid.
+  \item \textbf{Behind an expert solver interface.} French secondary schools largely use Index Education's EDT, presented by its publisher as the reference software of more than 9,100 collèges and lycées\fsrc{edt2022}. The solver is there, but rules are entered through specialised screens and one trained person carries the whole process each summer.
+\end{itemize}
+
+The common root is the interface: people express rules as sentences, solvers need formal constraints, and nobody in the school translates between the two.
+
+\textbf{Our idea:} put a natural-language layer in front of a constraint solver, designed so that the non-expert can \emph{verify} each rule before it applies. The LLM never writes the timetable and never writes solver code: it classifies a sentence into one of roughly 40--60 constraint templates and fills its slots with entities that exist in the school's data (real teachers, classes, rooms, time slots), so a malformed or invented constraint cannot be produced.
+
+\section{Constraints of the project}
+
+\begin{itemize}
+  \item \textbf{Seasonality.} Timetables are built from May to August; purchase decisions happen from January to April. Missing a spring means losing a full year.
+  \item \textbf{Incumbent lock-in.} EDT is tied to Pronote (grades, class register) in French public schools; switching is costly.
+  \item \textbf{Domain edge cases.} Option blocks, half-groups and multi-site schools make a naive prototype fail on real data.
+  \item \textbf{Personal data.} Reasons for unavailability (health, childcare) are sensitive; GDPR applies, and LLM calls must not leak identities.
+  \item \textbf{Regulation of AI.} The EU AI Act lists some education uses as high-risk; we must document why timetabling is outside that scope (see Section~\ref{sec:legal-env}).
+  \item \textbf{Public procurement} for public schools (thresholds, purchasing centres such as UGAP) \todo{check how collèges/lycées buy software}.
+\end{itemize}
+
+\section{Main features}
+
+\begin{enumerate}
+  \item \textbf{Rules in plain language}, French and English, classified into a typed constraint bank.
+  \item \textbf{Visual preview before approval}: paraphrase, mini-timetable of what the rule allows and blocks, and its impact on the current draft.
+  \item \textbf{Disambiguation by example}: when a sentence has several readings, the solver builds a timetable that tells them apart and the user picks one.
+  \item \textbf{Hard rules and ranked wishes} (hard and weighted soft constraints).
+  \item \textbf{Solving} with OR-Tools CP-SAT; school-sized instances in minutes.
+  \item \textbf{Explained failure}: a minimal set of conflicting rules stated in one sentence, with suggested trade-offs.
+  \item \textbf{Changes during the year}: re-solving while moving as few lessons as possible.
+  \item \textbf{Import and export}: national data (STSWEB/SIECLE), spreadsheets, PDF per class/teacher/room, Pronote and ENT later.
+\end{enumerate}
+
+\section{Personal assessment of the team members}
+
+\todo{One paragraph per member: background, skills, motivation, what they bring and what they lack. Required for all members.}
+
+\section{Roles in the company}
+
+\begin{table}[h]
+  \centering
+  \begin{tabularx}{\linewidth}{lXl}
+    \toprule
+    \textbf{Role} & \textbf{Responsibilities} & \textbf{Member} \\
+    \midrule
+    CEO & Strategy, funding, partnerships (I3S, incubator), public sector sales & \todo{name} \\
+    CTO & Solver, constraint bank, architecture, hosting & \todo{name} \\
+    Head of AI & Language pipeline, evaluation set, data protection of LLM calls & \todo{name} \\
+    CMO / Sales & Interviews, pilots, pricing, communication & \todo{name} \\
+    CFO / Legal & Financial model, legal structure, GDPR and AI Act compliance & \todo{name} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Distribution of roles \todo{adjust to team}}
+\end{table}

@@ -1,0 +1,130 @@
+\chapter{Design of the startup (phase 2)}
+
+\section{Presentation of the company}
+
+\subsection{Trade name, logo and slogan}
+
+\begin{itemize}
+  \item \textbf{Trade name:} \company. \todo{Origin of the name; check availability on INPI (data.inpi.fr), the company register and domain names.}
+  \item \textbf{Slogan:} \enquote{Timetables written in plain words} / \enquote{\foreignlanguage{french}{L'emploi du temps, en toutes lettres}} \todo{choose}.
+  \item \textbf{Logo:} \todo{figure in figures/; designed by the team (cost: €0) or a freelancer (quote).}
+  \item \textbf{Costs:} INPI trademark filing \tocheck{€190 online for one class, +€40 per additional class}; classes 9 (software) and 42 (SaaS) \todo{source INPI price list}.
+\end{itemize}
+
+\subsection{Location and support structures}
+
+\todo{Compare: university incubator / Incubateur PACA-Est, Sophia Antipolis business centres and coworking, company domiciliation, business hotels (conditions, rates, limits). Recommendation: registered office at the incubator during year 1.}
+
+\subsection{Innovation incentives}
+
+\begin{table}[h]
+  \centering
+  \begin{tabularx}{\linewidth}{lXl}
+    \toprule
+    \textbf{Scheme} & \textbf{What it gives / conditions} & \textbf{Applies to us?} \\
+    \midrule
+    CIR (Research Tax Credit) & \tocheck{30\%} of eligible R\&D expenses & \todo{} \\
+    CII (Innovation Tax Credit) & \tocheck{20\%} of innovation expenses for SMEs (2025 rate) & \todo{} \\
+    JEI (Young Innovative Company) & Social-charge and tax exemptions, R\&D $\geq$ 15\% of expenses & \todo{} \\
+    JEU (Young University Company) & JEI variant for companies created by students/researchers & \todo{} \\
+    Bpifrance (Bourse French Tech, i-Nov) & Grants and loans for innovative startups & \todo{} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Innovation incentives \todo{check current rates, Finance Act 2026/2027}}
+\end{table}
+
+\subsection{Activity, products and services}
+
+\company{} sells a web application (SaaS) that builds school timetables from rules stated in plain language, and an onboarding service for the first timetable. Targets, positioning and offers are detailed in Chapter~\ref{ch:marketing}.
+
+\subsection{Organisation chart}
+
+\todo{TikZ org chart: CEO at the top, CTO / Head of AI / CMO / CFO below; planned hires by year.}
+
+\section{Legal aspects}
+
+\subsection{Legal structure}
+
+\todo{Compare SAS, SASU, SARL (partners, capital, liability, tax regime, social status of managers, pros and cons). Proposed: SAS, flexible shareholder agreement, easy entry of investors, managers as assimilated employees.}
+
+\subsection{Protection of the software}
+
+Software as such is not patentable in Europe (EPC art.~52); it is protected by copyright from creation. \todo{Describe: Soleau envelope / APP deposit / dated git history, trademark registration, trade secret for the constraint bank and phrasing dataset, possible patent on a technical method; costs of each.}
+
+\subsection{Responsible digital practices}
+
+\todo{EU hosting, data minimisation before LLM calls, model size choice and energy use, accessibility (RGAA), eco-design (RGESN), open formats so schools own their data.}
+
+\subsection{Regulatory monitoring}
+
+\todo{Sources of law and how we monitor them: GDPR, AI Act, Data Act, NIS2 if relevant, Code de l'éducation, CNIL recommendations for education, public procurement code.}
+
+\section{Strategic approach}
+
+\subsection{Objectives}
+
+\begin{itemize}
+  \item \textbf{Short term (2027):} 5--10 pilot schools build their 2027--28 timetable with \company.
+  \item \textbf{Medium term (2028--2029):} \todo{paying schools, Pronote/ENT export, mid-year changes, break-even}.
+  \item \textbf{Long term (2030+):} \todo{public secondary schools, networks, other European languages}.
+\end{itemize}
+
+\subsection{Vision, mission and values}
+
+\begin{itemize}
+  \item \textbf{Vision:} \todo{}
+  \item \textbf{Mission:} let the people who build school timetables state their rules as they speak, and trust the result.
+  \item \textbf{Values:} transparency (no rule applies unseen), the school owns its data, \todo{}.
+\end{itemize}
+
+\section{External strategic diagnosis}
+
+\subsection{Market diagnosis}
+\todo{Summary; details in Chapter~\ref{ch:market}.}
+
+\subsection{Barriers to entry}
+\todo{Incumbent lock-in (EDT--Pronote), public procurement, trust of institutions, seasonality, data-protection requirements.}
+
+\subsection{Human resources and departments}
+\todo{Skills and qualifications per department; hiring plan consistent with the Excel model.}
+
+\subsection{Tangible and intangible resources}
+\todo{Tangible: laptops, servers (VPS / EU cloud). Intangible: code, constraint bank, phrasing dataset, brand, I3S partnership.}
+
+\subsection{SWOT}
+
+\begin{table}[h]
+  \centering
+  \begin{tabularx}{\linewidth}{|X|X|}
+    \hline
+    \cellcolor{kreynolight}\textbf{Strengths} & \cellcolor{kreynolight}\textbf{Weaknesses} \\
+    \begin{itemize}[leftmargin=*]
+      \item Verification: preview, disambiguation, explained conflicts
+      \item Working prototype
+      \item Scientific link with I3S (UniCA)
+      \item Free solver (CP-SAT): low cost
+    \end{itemize} &
+    \begin{itemize}[leftmargin=*]
+      \item No references, no brand
+      \item Small team, no sales experience
+      \item No Pronote integration yet
+    \end{itemize} \\
+    \hline
+    \cellcolor{kreynolight}\textbf{Opportunities} & \cellcolor{kreynolight}\textbf{Threats} \\
+    \begin{itemize}[leftmargin=*]
+      \item Schools without software (CFA, private, international)
+      \item Teachers already use chatbots
+      \item Growth of apprenticeship centres
+    \end{itemize} &
+    \begin{itemize}[leftmargin=*]
+      \item aSc already ships an AI panel
+      \item Index Education adding an LLM layer
+      \item Seasonal churn
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{SWOT matrix of \company}
+\end{table}
+
+\subsection{PESTEL}
+\todo{Company-level PESTEL table (the market-level one is in Section~\ref{sec:pestel}).}
